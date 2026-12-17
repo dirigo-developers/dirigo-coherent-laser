@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dirigo_coherent_laser"
+version = "0.0.1"
+description = "Plugin to use Coherent lasers in Dirigo."
+authors = [
+    {name = "T. D. Weber", email = "tweber@mit.edu"}
+]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["pyserial"]
+urls = {"Homepage" = "https://github.com/dirigo-developers/dirigo-coherent-laser"}
+
+# deprecated
+[project.entry-points."dirigo_lasers"]
+chameleon_ultra = "dirigo_coherent_laser.chameleon:ChameleonUltra"
+
+[project.entry-points."dirigo_shutter"]
+chameleon_ultra = "dirigo_coherent_laser.chameleon:ChameleonUltraShutter"
+
+# new entry point format
+[project.entry-points."dirigo.devices.laser"]
+chameleon_ultra = "dirigo_coherent_laser.chameleon:ChameleonUltra"
+
+[project.entry-points."dirigo.devices.shutters"]
+chameleon_ultra = "dirigo_coherent_laser.chameleon:ChameleonUltraShutter"
